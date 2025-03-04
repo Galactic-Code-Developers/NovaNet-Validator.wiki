@@ -164,9 +164,8 @@ NovaNet Validator is **open-source**, and we welcome contributions! You can help
 * **Improving validator performance optimizations.**  
 * **Developing new AI-powered selection algorithms.**  
 
-🚀 **Start contributing:**  
-🔗 **NovaNet Validator GitHub Repository:**  
-[https://github.com/Galactic-Code-Developers/NovaNet-Validator](https://github.com/Galactic-Code-Developers/NovaNet-Validator)
+🚀 **Start contributing:** 
+🔗 [NovaNet Validator GitHub Repository:](https://github.com/Galactic-Code-Developers/NovaNet-Validator)
 
 ---
 
