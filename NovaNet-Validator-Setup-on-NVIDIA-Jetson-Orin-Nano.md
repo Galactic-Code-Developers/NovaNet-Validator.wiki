@@ -16,10 +16,10 @@ This guide provides step-by-step instructions to:
 
 ## **1. Prerequisites**
 Before deploying a NovaNet Validator on **Jetson Orin Nano**, ensure you have:
-✔ **Jetson Orin Nano Developer Kit**  
-✔ **Ubuntu 20.04 (L4T) with NVIDIA JetPack SDK installed**  
-✔ **Minimum 16GB microSD card or NVMe SSD for storage**  
-✔ **Internet connection for package installation**  
+* **Jetson Orin Nano Developer Kit**  
+* **Ubuntu 20.04 (L4T) with NVIDIA JetPack SDK installed**  
+* **Minimum 16GB microSD card or NVMe SSD for storage**  
+* **Internet connection for package installation**  
 
 ---
 
