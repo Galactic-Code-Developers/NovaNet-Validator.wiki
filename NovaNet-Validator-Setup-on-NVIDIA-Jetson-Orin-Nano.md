@@ -1,116 +1,70 @@
 # NovaNet Validator Setup on NVIDIA Jetson Orin Nano
 
 ## **Introduction**
-NovaNet is a **quantum-secure, AI-optimized blockchain** that leverages **NVIDIA Jetson Orin Nano** for **high-performance validator operations**. This guide provides step-by-step instructions to:
+NovaNet is a **quantum-secure, AI-optimized blockchain** that leverages **NVIDIA Jetson Orin Nano** for **high-performance validator operations**.  
 
+This guide provides step-by-step instructions to:
 * **Deploy a NovaNet Validator Node**  
 * **Enable GPU acceleration using NVIDIA TensorRT**  
 * **Integrate AI-based validator selection**  
 * **Optimize validator performance with TensorRT-accelerated models**  
 
----
-
-## **1. System Requirements**
-NovaNet Validator runs efficiently on **Jetson Orin Nano**, leveraging **AI acceleration and CUDA cores**.  
-
-### **Minimum Hardware Requirements**
-| Component | Specification |
-|-----------|--------------|
-| **Device** | NVIDIA Jetson Orin Nano |
-| **CPU** | Quad-core ARM Cortex-A78AE |
-| **GPU** | NVIDIA Ampere GPU (512 CUDA cores) |
-| **RAM** | 8GB LPDDR5 |
-| **Storage** | 32GB eMMC or external SSD |
-| **Power** | 15W power consumption |
-
-### **Software Dependencies**
-* **Ubuntu 20.04 (JetPack 5.1 pre-installed)**  
-* **NVIDIA Jetson SDK & TensorRT**  
-* **Docker with NVIDIA runtime**  
-* **NovaNet Validator (`novanet-cli`)**  
+🔗 **NovaNet Validator GitHub Repository:**  
+[https://github.com/Galactic-Code-Developers/NovaNet-Validator](https://github.com/Galactic-Code-Developers/NovaNet-Validator)
 
 ---
 
-## **2. Install NovaNet Validator**
-### **Step 1: Install Dependencies**
-Update and install required packages:
+## **1. Prerequisites**
+Before deploying a NovaNet Validator on **Jetson Orin Nano**, ensure you have:
+✔ **Jetson Orin Nano Developer Kit**  
+✔ **Ubuntu 20.04 (L4T) with NVIDIA JetPack SDK installed**  
+✔ **Minimum 16GB microSD card or NVMe SSD for storage**  
+✔ **Internet connection for package installation**  
+
+---
+
+## **2. Install Dependencies on Jetson Orin Nano**
+Update the system and install required dependencies:
 
 ```bash
 sudo apt update && sudo apt upgrade -y
-sudo apt install -y build-essential git cmake curl jq python3-pip libssl-dev
+sudo apt install -y build-essential git cmake curl jq \
+    python3-pip libssl-dev nvidia-jetpack cuda-toolkit-10-2 \
+    libcudnn8 tensorrt libnvinfer7 libnvinfer-plugin7
 ```
 
-### **Step 2: Install NVIDIA Jetson SDK & CUDA**
-Install **CUDA Toolkit**, **cuDNN**, and **TensorRT** for GPU acceleration:
+---
 
+## **3. Clone the NovaNet Validator Repository**
 ```bash
-sudo apt install -y nvidia-jetpack cuda-toolkit-10-2 libcudnn8 tensorrt
+git clone https://github.com/Galactic-Code-Developers/NovaNet-Validator.git
+cd NovaNet-Validator
 ```
 
-### **Step 3: Clone NovaNet Validator Repository**
-Clone the official **NovaNet Validator GitHub Repository**:
+---
 
-```bash
-git clone https://github.com/Galactic-Code-Developers/Blockchain-NovaNet-NOVA.git
-cd Blockchain-NovaNet-NOVA/validator
-```
-
-### **Step 4: Build NovaNet Validator**
-Compile and install the validator node:
-
+## **4. Build and Compile NovaNet Validator**
 ```bash
 make build
 ```
 
 ---
 
-## **3. Deploying the Validator Using Docker**
-To simplify deployment, we use **Docker with NVIDIA runtime**.
-
-### **Step 1: Install Docker & NVIDIA Container Toolkit**
+## **5. Install NVIDIA TensorRT and Optimize Validator Execution**
+### **5.1 Install TensorRT Python Bindings**
 ```bash
-sudo apt install -y docker.io
-distribution=$(. /etc/os-release;echo $ID$VERSION_ID) \
-    && sudo apt-key adv --fetch-keys https://nvidia.github.io/nvidia-container-runtime/gpgkey \
-    && sudo bash -c 'echo "deb https://nvidia.github.io/libnvidia-container/stable/ubuntu20.04/$(ARCH) /" > /etc/apt/sources.list.d/nvidia-container-runtime.list' \
-    && sudo apt update && sudo apt install -y nvidia-container-runtime
+pip3 install pycuda
+pip3 install tensorrt
 ```
 
-### **Step 2: Build the Docker Image**
-Navigate to the NovaNet validator directory and build the image:
+### **5.2 Optimize NovaNet Validator with TensorRT**
+We use **TensorRT-optimized AI models** to **enhance validator selection** and **boost performance**.
 
-```bash
-docker build -t novanet-validator
-```
-
-### **Step 3: Run the Validator Node**
-Start the validator container:
-
-```bash
-docker run -d --runtime=nvidia --gpus all --name validator-node novanet-validator
-```
-
-* **The validator is now running with GPU acceleration!**  
-
----
-
-## **4. Enabling AI-Based Validator Selection**
-NovaNet uses **TensorRT-optimized AI models** to **select validators dynamically**.
-
-### **Step 1: Install TensorRT & PyCUDA**
-```bash
-pip3 install nvidia-pyindex
-pip3 install nvidia-tensorrt pycuda
-```
-
-### **Step 2: Load AI-Optimized Validator Model**
-Create a script `run_validator.py`:
-
+**Create a TensorRT model loader (validator_inference.py):**
 ```python
 import tensorrt as trt
 import pycuda.driver as cuda
 import pycuda.autoinit
-import os
 
 def load_engine(trt_file_path):
     with open(trt_file_path, "rb") as f:
@@ -123,120 +77,84 @@ def select_validator(input_data):
     context = engine.create_execution_context()
     output = context.execute_v2(bindings=[input_data])
     return output
-
-selected_validator = select_validator(input_data=1)  # Example input
-
-# Set validator ID for NovaNet
-os.environ["SELECTED_VALIDATOR"] = str(selected_validator)
-os.system("novanet-cli start --validator --use-gpu")
 ```
 
-Run the AI-optimized validator selection:
-
-```bash
-python3 run_validator.py
-```
-
-✔ **The validator is now running with AI-assisted selection!**  
+* **This enables TensorRT acceleration for validator selection.**
 
 ---
 
-## **5. Modifying `novanet-cli` for AI Validator Selection**
-Modify the **NovaNet Validator Source Code** (`novanet-cli`) to integrate AI-based validator selection.
+## **6. Modify NovaNet Validator Code to Use GPU**
+### **6.1 Update NovaNet Validator to Use AI-Based Selection**
+Modify the NovaNet Validator script to integrate TensorRT AI acceleration:
 
-### **For Python (`src/validator/main.py`):**
+Edit `novanet-cli` (or relevant execution script):
+
 ```python
-import os
+from validator_inference import select_validator
 
-def main():
-    selected_validator = os.getenv("SELECTED_VALIDATOR")
-    
-    if selected_validator:
-        print(f"[AI-Enhanced] Running NovaNet Validator as Validator ID: {selected_validator}")
-        validator_id = int(selected_validator)
-    else:
-        print("[Default] Running NovaNet Validator (No AI selection detected)")
-
-    start_novanet_validator(validator_id)
-
-def start_novanet_validator(validator_id=None):
-    command = ["novanet-cli", "start", "--validator", "--use-gpu"]
-    
-    if validator_id:
-        command.append(f"--validator-id={validator_id}")
-
-    os.system(" ".join(command))
-
-if __name__ == "__main__":
-    main()
+def run_validator():
+    validator_data = load_validator_data()
+    best_validator = select_validator(validator_data)
+    print(f"Selected Validator: {best_validator}")
 ```
 
-Rebuild and restart the validator:
-
-```bash
-python3 src/validator/main.py
-```
-
-* **AI-based validator selection is now integrated into NovaNet Validator!**  
+* **This ensures AI-based validator selection using TensorRT inference.**
 
 ---
 
-## **6. Optimizing Validator Performance on Jetson Orin Nano**
-To maximize validator performance:
+## **7. Deploy NovaNet Validator Using Docker**
+We use a **custom NVIDIA Jetson-optimized Dockerfile**:
 
-### **Enable Jetson-Specific Kernel Optimizations**
-```bash
-echo performance | sudo tee /sys/devices/system/cpu/cpu*/cpufreq/scaling_governor
-sudo nvpmodel -m 0
-sudo jetson_clocks
-```
+Create **Dockerfile**:
+```dockerfile
+# Use NVIDIA’s CUDA-enabled base image for Jetson devices
+FROM nvcr.io/nvidia/l4t-base:r32.7.1
 
-* **Now running with maximum performance mode!**  
+# Set working directory
+WORKDIR /novanet
 
----
+# Install dependencies and Jetson SDK
+RUN apt update && apt install -y \
+    build-essential git cmake curl jq python3-pip libssl-dev \
+    nvidia-jetpack cuda-toolkit-10-2 libcudnn8 tensorrt libnvinfer7 libnvinfer-plugin7 \
+    && rm -rf /var/lib/apt/lists/*
 
-## **7. Monitoring and Managing the Validator**
-### **Check Validator Logs**
-```bash
-docker logs -f validator-node
-```
+# Set environment variables for CUDA and TensorRT
+ENV PATH=/usr/local/cuda/bin:$PATH
+ENV LD_LIBRARY_PATH=/usr/local/cuda/lib64:$LD_LIBRARY_PATH
 
-### **Check Validator Performance**
-```bash
-novanet-cli validator-status
-```
+# Copy NovaNet validator source code
+COPY . /novanet
 
-### **Stop the Validator**
-```bash
-docker stop validator-node
-```
+# Build the validator
+RUN make build
 
-### **Restart the Validator**
-```bash
-docker start validator-node
+# Start the NovaNet validator with GPU acceleration
+CMD ["novanet-cli", "start", "--validator", "--use-gpu"]
 ```
 
 ---
 
-## **8. Summary**
-| **Task** | **Command** |
-|----------|------------|
-| Install Dependencies | `sudo apt install -y build-essential git cmake` |
-| Clone Repository | `git clone https://github.com/Galactic-Code-Developers/Blockchain-NovaNet-NOVA.git` |
-| Build Validator | `make build` |
-| Run Validator | `novanet-cli start --validator --use-gpu` |
-| Deploy with Docker | `docker run -d --runtime=nvidia --gpus all --name validator-node novanet-validator` |
-| AI-Optimized Validator Selection | `python3 run_validator.py` |
-| Enable Max Performance | `sudo jetson_clocks` |
+## **8. Run the NovaNet Validator with GPU Acceleration**
+Use Docker to run the validator:
 
-* **NovaNet Validator is now running with NVIDIA Jetson AI acceleration!**  
+```bash
+docker build -t novanet-validator 
+docker run --runtime nvidia --gpus all -d novanet-validator
+```
+
+* **This ensures the validator is fully optimized for Jetson Orin Nano.**
 
 ---
 
-## **9. Related Links**
-🔗 [NovaNet GitHub Repository](https://github.com/Galactic-Code-Developers/Blockchain-NovaNet-NOVA)  
-🔗 [Jetson Orin Nano Documentation](https://developer.nvidia.com/embedded/jetson-orin-nano)  
-🔗 [TensorRT Optimization Guide](https://docs.nvidia.com/deeplearning/tensorrt)  
+## **9. Monitor Validator Performance**
+To check the validator logs and AI inference execution:
+
+```bash
+docker logs -f novanet-validator
+```
+
+* **This will display AI-driven validator selection and network participation.**
 
 ---
 
@@ -246,4 +164,17 @@ NovaNet Validator is **open-source**, and we welcome contributions! You can help
 * **Improving validator performance optimizations.**  
 * **Developing new AI-powered selection algorithms.**  
 
-🚀 **Start contributing:** [NovaNet GitHub](https://github.com/Galactic-Code-Developers/Blockchain-NovaNet-NOVA)  
+🚀 **Start contributing:**  
+🔗 **NovaNet Validator GitHub Repository:**  
+[https://github.com/Galactic-Code-Developers/NovaNet-Validator](https://github.com/Galactic-Code-Developers/NovaNet-Validator)
+
+---
+
+## **11. Join the NovaNet Community**
+💬 **Discord:** [Join Discussion](https://discord.gg/NovaNet)  
+📢 **Twitter:** [@NovaNet_Official](https://twitter.com/NovaNet_Official)  
+👨‍💻 **Telegram:** [Community Chat](https://t.me/NovaNetChat)  
+
+---
+
+* **NovaNet Validator on Jetson Orin Nano ensures high-performance, AI-driven blockchain validation with NVIDIA GPU acceleration!**
