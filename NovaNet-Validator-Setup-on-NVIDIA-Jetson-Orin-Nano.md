@@ -9,8 +9,7 @@ This guide provides step-by-step instructions to:
 * **Integrate AI-based validator selection**  
 * **Optimize validator performance with TensorRT-accelerated models**  
 
-🔗 **NovaNet Validator GitHub Repository:**  
-[https://github.com/Galactic-Code-Developers/NovaNet-Validator](https://github.com/Galactic-Code-Developers/NovaNet-Validator)
+🔗 [NovaNet Validator GitHub Repository:](https://github.com/Galactic-Code-Developers/NovaNet-Validator)
 
 ---
 
