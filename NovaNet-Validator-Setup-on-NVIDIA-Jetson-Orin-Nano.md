@@ -166,9 +166,15 @@ NovaNet Validator is **open-source**, and we welcome contributions! You can help
 🚀 **Start contributing:** 
 🔗 [NovaNet Validator GitHub Repository](https://github.com/Galactic-Code-Developers/NovaNet-Validator)
 
+## 📚 Additional Resources
+🔗 **[NovaNet Whitepaper](https://github.com/Galactic-Code-Developers/Blockchain-NovaNet-NOVA/wiki/Whitepaper)**  
+🔗 **[Glossary of Terms](https://github.com/Galactic-Code-Developers/Blockchain-NovaNet-NOVA/wiki/NovaNet-Quantum-Blockchain-Glossary)**  
+🔗 **[Consensus Mechanism Overview](https://github.com/Galactic-Code-Developers/Blockchain-NovaNet-NOVA/wiki/Quantum-DPoS)**  
+
 ---
 
 ## **11. Join the NovaNet Community**
+📢 **Follow NovaNet for updates**: 
 💬 **Discord:** [Join Discussion](https://discord.gg/NovaNet)  
 📢 **Twitter:** [@NovaNet_Official](https://twitter.com/NovaNet_Official)  
 👨‍💻 **Telegram:** [Community Chat](https://t.me/NovaNetChat)  
@@ -176,3 +182,8 @@ NovaNet Validator is **open-source**, and we welcome contributions! You can help
 ---
 
 * **NovaNet Validator on Jetson Orin Nano ensures high-performance, AI-driven blockchain validation with NVIDIA GPU acceleration!**
+
+---
+
+🌍 **The Future of Quantum Blockchain Starts Here!**  
+**Welcome to NovaNet – A Scalable, Secure, and Quantum-Optimized Future!**
