@@ -95,7 +95,7 @@ Where:
 
 ---
 
-#### **🔟 Conclusion: Why AI-Based Treasury Management?**
+#### **🔟 Why AI-Based Treasury Management?**
 ✅ **Optimized fund allocation** – Ensures sustainable growth for NovaChain.  
 ✅ **Fraud prevention** – Detects and blocks malicious spending in real time.  
 ✅ **Predictive analytics** – AI-powered forecasting for long-term financial stability.  
