@@ -4,9 +4,9 @@
 NovaChain’s AI-Based Treasury Management System enhances fund allocation, security, and financial sustainability by integrating AI-driven governance, risk assessment, and predictive analytics into the blockchain’s treasury.
 
 This ensures:
-✔ **Fair and automated fund distribution based on network needs.**  
-✔ **AI-driven fraud detection to prevent misuse of treasury funds.**  
-✔ **Predictive analytics to ensure long-term blockchain sustainability.**  
+* **Fair and automated fund distribution based on network needs.**  
+* **AI-driven fraud detection to prevent misuse of treasury funds.**  
+* **Predictive analytics to ensure long-term blockchain sustainability.**  
 
 ---
 
@@ -41,13 +41,13 @@ The **AI-driven allocation model** distributes funds based on:
 $$T_{alloc} = F_{total} \times W_{gov} + R_{reserve} \times \alpha_{AI}$$
 
 Where:
-- **\( T_{alloc} \)** = Total allocated treasury funds  
-- **\( F_{total} \)** = Total available treasury balance  
-- **\( W_{gov} \)** = Weighted governance proposal score  
-- **\( R_{reserve} \)** = Reserve allocation factor  
-- **\( \alpha_{AI} \)** = AI-based adjustment for sustainability  
+- $$T_{alloc}$$* = Total allocated treasury funds  
+- $$F_{total}$$ = Total available treasury balance  
+- $$W_{gov}$$ = Weighted governance proposal score  
+- $$R_{reserve}$$ = Reserve allocation factor  
+- $$\alpha_{AI}$$ = AI-based adjustment for sustainability  
 
-✔ **This ensures optimized fund allocation without depleting the treasury.**  
+* **This ensures optimized fund allocation without depleting the treasury.**  
 
 ---
 
@@ -56,7 +56,7 @@ Where:
 - **Flags suspicious treasury withdrawals or fund mismanagement.**  
 - **Uses AI scoring to assess risk levels for treasury proposals.**  
 
-✔ **Prevents fund misallocation and governance attacks.**  
+* **Prevents fund misallocation and governance attacks.**  
 
 ---
 
@@ -65,7 +65,7 @@ Where:
 - **Ensures high-quality governance decisions based on real-time data analysis.**  
 - **Vetoes proposals that pose economic risks to NovaChain.**  
 
-✔ **Prevents wasteful spending and optimizes blockchain growth.**  
+* **Prevents wasteful spending and optimizes blockchain growth.**  
 
 ---
 
@@ -74,7 +74,7 @@ Where:
 - **Generates passive income through staking and lending mechanisms.**  
 - **Uses AI to assess DeFi yield opportunities with minimal risk.**  
 
-✔ **Increases blockchain sustainability while keeping reserve funds secure.**  
+* **Increases blockchain sustainability while keeping reserve funds secure.**  
 
 ---
 
@@ -83,7 +83,7 @@ Where:
 - **Enables real-time audits and full community oversight.**  
 - **Reduces corruption and ensures accountability.**  
 
-✔ **Fully auditable, transparent, and secure treasury operations.**  
+* **Fully auditable, transparent, and secure treasury operations.**  
 
 ---
 
