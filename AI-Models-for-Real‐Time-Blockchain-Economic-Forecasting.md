@@ -141,11 +141,11 @@ AI monitors validator participation to ensure **long-term network stability**.
 ---
 
 ## **9️⃣ AI Governance Optimization Roadmap**  
-### **✔ AI-Led Treasury Fund Reallocation** – Adjusts funds based on governance efficiency.  
-### **✔ AI Dynamic Proposal Filtering** – Prioritizes high-value proposals automatically.  
-### **✔ AI-Powered Voting Models** – Enhances governance engagement.  
-### **✔ AI-Based Validator Rewards & Penalties** – Automates incentive adjustments.  
-### **✔ Predictive Economic Simulations** – Models future tokenomics scenarios.  
+** AI-Led Treasury Fund Reallocation** – Adjusts funds based on governance efficiency.  
+** AI Dynamic Proposal Filtering** – Prioritizes high-value proposals automatically.  
+** AI-Powered Voting Models** – Enhances governance engagement.  
+** AI-Based Validator Rewards & Penalties** – Automates incentive adjustments.  
+** Predictive Economic Simulations** – Models future tokenomics scenarios.  
 
 * **Future-proofing NovaChain’s governance and treasury management with real-time AI insights.**  
 
