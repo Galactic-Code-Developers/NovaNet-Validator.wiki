@@ -40,7 +40,7 @@ The AI model continuously **learns from past treasury transactions, validator be
 
 3️⃣ **Self-Tuning Execution Phase**  
 - **AI continuously adjusts spending thresholds** based on evolving blockchain economics.  
-- **Treasury spending, staking rewards, and validator incentives are **dynamically adjusted** in real time.  
+- **Treasury spending**, staking rewards, and validator incentives are **dynamically adjusted** in real time.  
 - **Governance funding priorities adapt to maximize long-term blockchain sustainability.**  
 
 * **Ensures NovaChain remains economically sustainable with minimal human intervention.**  
