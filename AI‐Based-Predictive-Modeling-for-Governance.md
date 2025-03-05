@@ -130,7 +130,7 @@ NovaChain’s AI-powered governance dashboard **displays predictive insights int
 * **AI-Led Proposal Prioritization** – AI ranks proposals based on expected network impact.  
 * **AI Dynamic Voting Power Adjustments** – Penalizes malicious actors and rewards active participants.  
 * **AI-Powered Treasury Forecasting** – Allocates funds based on governance success history.  
-* *AI-Enhanced Governance Security** – Protects against fraudulent voting patterns.  
+* **AI-Enhanced Governance Security** – Protects against fraudulent voting patterns.  
 
 * **NovaChain’s AI-Powered Governance ensures a secure, fair, and efficient on-chain decision-making system.**  
 
